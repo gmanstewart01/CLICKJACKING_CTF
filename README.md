@@ -34,7 +34,7 @@ Your goal: get the real admin to click that button for you, without realizing it
 
 ## 4. Build your page
 
-Edit `attacker/exploit.html` (served at `http://localhost:9000/exploit.html`). It's a blank starter page — everything after this is up to you.
+Edit `attacker/exploit.html` (served at `http://localhost:9000/exploit.html`) in an IDE like VS Code. It's a blank starter page — everything after this is up to you.
 
 A couple of tools that might help:
 
