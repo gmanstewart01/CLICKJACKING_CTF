@@ -1,0 +1,33 @@
+services:
+  victim:
+    build: ./victim
+    environment:
+      - FLAG=itc266{fr4me_th3_cl1ck_n0t_th3_us3r}
+      - ADMIN_TOKEN=change-me-to-something-random-1f9a7c
+    ports:
+      - "8080:8080"
+    networks:
+      lab:
+        aliases: [victim.lab.test]
+
+  attacker:            # serves whatever you put in ./attacker
+    image: nginx:alpine
+    volumes:
+      - ./attacker:/usr/share/nginx/html:ro
+    ports:
+      - "9000:80"
+    networks:
+      lab:
+        aliases: [attacker.lab.test]
+
+  bot:                 # headless Chromium "admin" that visits your page
+    build: ./bot
+    environment:
+      - ADMIN_TOKEN=change-me-to-something-random-1f9a7c
+    ports:
+      - "8081:8081"
+    depends_on: [victim, attacker]
+    networks: [lab]
+
+networks:
+  lab:
