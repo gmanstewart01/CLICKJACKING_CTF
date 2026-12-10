@@ -6,7 +6,7 @@
 
 ```bash
 git clone <repo-url>
-cd clickjack-ctf
+cd clickjacking_ctf
 ```
 
 ## 2. Build and run it
